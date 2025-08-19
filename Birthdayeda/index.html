@@ -1,0 +1,567 @@
+﻿<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ For my Pwincess ❤</title>
+    <style>
+        /* Import a more elegant and soft font from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        /* Main body styling with a soft cream gradient background from your old code */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fceabb, #f8b5a8); /* Cream and peach gradient */
+            color: #4a4a4a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Hide overflow to prevent scrolling */
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- STYLING UNTUK AWAN (CLOUDS) --- */
+        .cloud-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200px; /* Saiz awan yang lebih besar */
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none; /* Allows clicks to pass through */
+        }
+
+        .cloud {
+            width: 250px; /* Saiz awan yang lebih besar */
+            height: 80px; /* Saiz awan yang lebih besar */
+            background: #fff;
+            border-radius: 100px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            animation: cloud-drift 15s infinite linear; /* Peningkatan kelajuan awan */
+        }
+
+            .cloud::before,
+            .cloud::after {
+                content: '';
+                position: absolute;
+                background: #fff;
+                border-radius: 50%;
+            }
+
+            .cloud::before {
+                width: 100px; /* Saiz bulatan yang lebih besar */
+                height: 100px;
+                top: -50px;
+                left: 30px;
+                box-shadow: inherit;
+            }
+
+            .cloud::after {
+                width: 140px; /* Saiz bulatan yang lebih besar */
+                height: 140px;
+                top: -70px;
+                right: 30px;
+                box-shadow: inherit;
+            }
+
+        /* --- STYLING UNTUK SAMPUL SURAT (ENVELOPE) --- */
+        .envelope-container {
+            width: 320px;
+            height: 220px;
+            background-color: #fceabb;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            z-index: 20;
+            transition: all 1s ease-in-out;
+        }
+
+        .envelope-flap {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #f8b5a8;
+            border-radius: 15px 15px 0 0;
+            transform-origin: top;
+            transition: transform 1s ease-in-out, background-color 0.5s;
+            z-index: 2;
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 15px;
+            background-image: linear-gradient(45deg, #fceabb, #f5d4a9);
+            z-index: 1;
+        }
+
+        .heart-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 3;
+            transition: opacity 0.5s ease;
+        }
+
+            .heart-button svg {
+                width: 80px;
+                height: 80px;
+                fill: #d15f72;
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+                animation: pulse-heart 2s infinite ease-in-out;
+            }
+
+            .heart-button:hover svg {
+                transform: scale(1.1);
+            }
+
+        /* --- ANIMASI UNTUK MEMBUKA SAMPUL --- */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* --- STYLING UNTUK SURAT DI DALAM (LETTER) --- */
+        .page-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            max-width: 900px;
+            width: 90%;
+            display: none; /* Sembunyikan pada permulaan */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            margin: 20px auto;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 0.5s;
+        }
+
+            .page-container.show {
+                display: flex;
+                opacity: 1;
+            }
+
+        /* Container untuk grid gambar */
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 800px; /* Lebar maksimum untuk grid gambar */
+        }
+
+        /* Gaya untuk setiap gambar dalam grid */
+        .grid-image {
+            width: 100%; /* Sesuai untuk mobile */
+            max-width: 250px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            /* Tambah animasi floating pada gambar */
+            animation: floating 2s ease-in-out infinite; /* Perubahan di sini: kelajuan lebih cepat */
+        }
+
+            .grid-image:hover {
+                transform: scale(1.07);
+            }
+
+        /* Gaya untuk teks dan tajuk */
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            color: #d15f72;
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInAndSlideUp 1s forwards;
+        }
+
+        .page-text {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-top: 20px;
+            animation: fadeInAndSlideUp 1s forwards;
+            animation-delay: 0.5s;
+            overflow-y: auto;
+        }
+
+        /* Gaya untuk butang navigasi, di luar container utama */
+        .nav-button {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            z-index: 20;
+            display: none; /* Sembunyikan butang navigasi sehingga surat dibuka */
+        }
+
+        /* Gaya untuk butang "Seterusnya" (gambar bulat) */
+        #nextButton {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 0;
+            overflow: hidden;
+        }
+
+            #nextButton img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+            #nextButton:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            }
+
+        /* Gaya untuk butang "Sebelumnya" (back button) */
+        #backButton {
+            top: 15px; /* Sesuaikan jarak dari atas */
+            right: 15px; /* Sesuaikan jarak dari kanan */
+            width: 48px; /* Saiz butang lebih besar */
+            height: 48px; /* Saiz butang lebih besar */
+            background-color: #f8b5a8; /* Peach color */
+            color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Bayang yang lebih ketara */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            padding: 0;
+        }
+
+            #backButton:hover {
+                background-color: #f59c8d;
+                transform: scale(1.05);
+            }
+
+            #backButton svg {
+                width: 28px; /* Saiz ikon lebih besar */
+                height: 28px;
+                fill: white;
+            }
+
+        /* CSS untuk hati yang jatuh */
+        .falling-heart {
+            position: absolute;
+            font-size: 1.5em;
+            color: #d15f72;
+            opacity: 0;
+            animation: fall 5s linear infinite;
+        }
+
+        /* Keyframes untuk animasi */
+        @keyframes pulse-heart {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInAndSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi baru untuk gambar */
+        @keyframes floating {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+            /* Perubahan di sini: julat pergerakan yang lebih besar */
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Animasi awan */
+        @keyframes cloud-drift {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(40px);
+            }
+            /* Perubahan di sini: julat pergerakan yang lebih besar */
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemen audio untuk muzik latar belakang -->
+    <!-- PENTING: Pastikan fail 'lagu.mp3' berada di folder yang sama dengan fail HTML ini. -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Bahagian untuk awan -->
+    <div id="cloud-container" class="cloud-container">
+        <div class="cloud"></div>
+        <div class="cloud" style="width: 180px; height: 60px; animation-delay: -5s;"></div>
+        <div class="cloud" style="width: 300px; height: 100px; animation-delay: -10s;"></div>
+        <div class="cloud" style="width: 220px; height: 75px; animation-delay: -15s;"></div>
+        <div class="cloud" style="width: 280px; height: 90px; animation-delay: -20s;"></div>
+    </div>
+
+    <!-- Bahagian untuk sampul surat -->
+    <div id="envelopeContainer" class="envelope-container">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <button id="heartButton" class="heart-button">
+            <!-- SVG untuk ikon hati -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3c3.08 0 5.5 2.42 5.5 5.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Bahagian untuk surat di dalam -->
+    <div id="pageContainer" class="page-container">
+        <h1 id="pageTitle" class="page-title"></h1>
+        <p id="pageText" class="page-text"></p>
+        <div class="image-grid">
+            <!-- Gambar akan dimuatkan di sini secara dinamik -->
+        </div>
+        <!-- Butang navigasi (sembunyi pada mulanya) -->
+        <button id="backButton" class="nav-button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Butang Seterusnya (di luar page container) -->
+    <button id="nextButton" class="nav-button">
+        <img src="ayashbulat.jpg" alt="Gambar Ayash">
+    </button>
+
+
+    <!-- Skrip JavaScript -->
+    <script>
+        // Mendapatkan elemen DOM dari HTML
+        const envelopeContainer = document.getElementById('envelopeContainer');
+        const heartButton = document.getElementById('heartButton');
+        const pageContainer = document.getElementById('pageContainer');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageText = document.getElementById('pageText');
+        const imageGrid = document.querySelector('.image-grid'); // Menggunakan querySelector
+        const nextButton = document.getElementById('nextButton');
+        const backButton = document.getElementById('backButton');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const cloudContainer = document.getElementById('cloud-container');
+
+        // Data untuk setiap halaman. Sekarang dengan 13 gambar.
+        const pages = [
+            // Halaman 1: 2 gambar
+            {
+                title: 'Hai Sayanggggggg!',
+                text: 'happy birthdayy sayangkuu yang ke-20 🐣🤍 ! yeayy kamu dah besar ciked 🤏🏻 semoga apa yang kamu impikan dari kamu kecil sampai sekarangg semua tercapai ! semogaa berjaya dunia akhirat 🫶🏻hope u have an awesome dayy cintaaa !!!❤️',
+                images: ['image1.jpg', 'image2.jpg'],
+            },
+            // Halaman 2: 3 gambar
+            {
+                title: 'Happy Birthday Love, May today bring you peace, love and all the happiness you deserve.',
+                text: 'u know whatt ???? i\'m so happy for you sayangg ! kamu punn kena happy selaluu especially hari special kamu.semogaa makin kedepan kamu makin happy.makin syantikk walaupun dah sangat syantik.makinn berjaya.i\'m always proud of u sayangg 🥹🫂',
+                images: ['image3.jpg', 'image4.jpg', 'image5.jpg'],
+            },
+            // Halaman 3: 3 gambar
+            {
+                title: 'Your happiness, my only wish.',
+                text: 'orangg kannn... sayang kamu sangat sangat sangatt tauu. terima kasihh tau still bertahan dengan orang sampai sekarang 🫠 dah 3 tahun lebih dah kitaa hihi 🤍 sayang kamu sangat sangat tauu sayang... semoga kitaa diperjodohkan cepat cepat 🥹 nak buat semua benda hari hari dengan kamu. nak travel semua tempat dengan kamuu, nak dengan kamu setiap masa setiap saat. terima kasihh tauu semua bendaa yang kamu buat untuk orang selama nii. semoga kebaikan kamuu selama ni dibalaskan dengan banyakk lagi kebaikann orang lain bagi kat kamuu aminn 🫶',
+                images: ['image6.jpg', 'image7.jpg', 'image8.jpg'],
+            },
+            // Halaman 4: 3 gambar
+            {
+                title: 'My heart prays for you, alwayss',
+                text: 'wish u all the best sayang in ur life ❤️ sihat selalu. happy selalu. No matter where life takes you, I only wish the best for you with me, or even if one day it’s without me. nak kamu tau yang orang sentiasa happy bila dengan kamu. orang rasa tenang.. rasa kamu sentiasa ada untuk orang. terima kasih tauu 🫠 sayang kamu sangat sangatttt �',
+                images: ['image9.jpg', 'image10.jpg', 'image11.jpg'],
+            },
+            // Halaman 5 (Halaman Terakhir): 2 gambar
+            {
+                title: 'You deserve all the smilee!',
+                text: 'nak abiss dahhh.... ni ja orang sempat buatt 🫠 nantii kitaa jumpaa orang bagi hadiah kamu okeyy. terima kasih sekali lagi sayang untuk semua benda yang kamu bagi orang. especially hati kamu. hihi malu la. okeyy laa tu jaa minta maaf tau tak dapat jadi yang terbaik untuk kamu, tapi orang sentiasa cubaa okeyy setiap hari untuk buat kamu makin happy dengan orang...\n\nHappy Birthday, cantik.I can’t give you everything, but I’ll always wish the best for you.sayang kamu sangat sangat ❤️❤️',
+                images: ['image12.jpg', 'image13.jpg'],
+                isFinal: true,
+            }
+        ];
+
+        let currentPageIndex = 0;
+
+        // Fungsi untuk mengemaskini kandungan halaman
+        function updatePage() {
+            const currentPageData = pages[currentPageIndex];
+
+            // Kemas kini kandungan
+            pageTitle.textContent = currentPageData.title;
+            pageText.textContent = currentPageData.text;
+
+            // Kosongkan grid gambar sedia ada
+            imageGrid.innerHTML = '';
+
+            // Tambah gambar-gambar baru ke grid
+            currentPageData.images.forEach(imgSrc => {
+                const img = document.createElement('img');
+                img.classList.add('grid-image');
+                img.src = imgSrc;
+                img.alt = `Gambar ${imgSrc}`;
+                imageGrid.appendChild(img);
+            });
+
+            // Logik untuk butang navigasi
+            if (currentPageIndex === 0) {
+                backButton.style.display = 'none';
+            } else {
+                backButton.style.display = 'flex';
+            }
+
+            // Paparkan butang 'Seterusnya' jika bukan halaman terakhir
+            if (currentPageIndex === pages.length - 1) {
+                nextButton.style.display = 'none';
+            } else {
+                nextButton.style.display = 'block';
+                randomizeButtonPosition(nextButton);
+            }
+        }
+
+        // Fungsi untuk menukar posisi butang secara rawak
+        function randomizeButtonPosition(button) {
+            const buttonRect = button.getBoundingClientRect();
+            // Kira posisi rawak supaya butang kekal di dalam skrin
+            const newX = Math.random() * (window.innerWidth - buttonRect.width - 40) + 20;
+            const newY = Math.random() * (window.innerHeight - buttonRect.height - 40) + 20;
+            button.style.left = `${newX}px`;
+            button.style.top = `${newY}px`;
+        }
+
+        // Event listener untuk butang Hati (membuka surat)
+        heartButton.addEventListener('click', () => {
+            envelopeContainer.classList.add('open');
+            heartButton.style.opacity = '0';
+
+            // Cuba mainkan muzik sebaik sahaja sampul dibuka
+            backgroundMusic.play().catch(error => {
+                // Tangani ralat autoplay (jika ada)
+                console.log('Autoplay was prevented. User will need to interact to play music.');
+            });
+
+            setTimeout(() => {
+                envelopeContainer.style.display = 'none';
+                pageContainer.classList.add('show');
+                // Panggil updatePage untuk memuatkan kandungan halaman pertama dan butang seterusnya
+                updatePage();
+            }, 1000); // Menunggu animasi sampul selesai
+        });
+
+        // Event listener untuk butang Seterusnya
+        nextButton.addEventListener('click', () => {
+            if (currentPageIndex < pages.length - 1) {
+                currentPageIndex++;
+                updatePage();
+            }
+        });
+
+        // Event listener untuk butang Sebelumnya
+        backButton.addEventListener('click', () => {
+            if (currentPageIndex > 0) {
+                currentPageIndex--;
+                updatePage();
+            }
+        });
+
+        // Fungsi untuk mencipta hati yang jatuh
+        function createFallingHearts() {
+            const heartCount = 100;
+            const cloudRect = cloudContainer.getBoundingClientRect();
+            const startY = cloudRect.bottom;
+            const startXRange = cloudRect.width;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('falling-heart');
+                heart.textContent = '❤️';
+
+                // Set initial position to appear from the cloud area
+                heart.style.left = (cloudRect.left + Math.random() * startXRange) + 'px';
+                heart.style.top = startY + 'px';
+
+                heart.style.animationDuration = Math.random() * 2 + 5 + 's';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Mulakan aplikasi apabila laman web dimuatkan
+        window.onload = () => {
+            createFallingHearts();
+        };
+    </script>
+</body>
+</html>
+�
